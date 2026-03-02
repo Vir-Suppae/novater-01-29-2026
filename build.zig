@@ -1,6 +1,12 @@
 const std = @import("std");
 
 pub fn build(b: *std.Build) void {
+    // const t = b.addSystemCommand(&[_][]const u8{
+    //     "ping.exe",
+    // });
+    //
+    // t.step.dependOn(b.getInstallStep());
+
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
@@ -36,14 +42,17 @@ pub fn build(b: *std.Build) void {
     b.installArtifact(exe);
 
     b.installDirectory(.{
-        .source_dir = b.path("assets"),
+        .source_dir = b.path("game-source"),
         .install_dir = .bin,
-        .install_subdir = "assets/",
+        .install_subdir = "source",
     });
 
     const run_exe = b.addRunArtifact(exe);
 
     const run_step = b.step("run", "run the application");
+
+    run_exe.setCwd(.{ .cwd_relative = b.getInstallPath(.bin, "") });
+
     run_step.dependOn(&run_exe.step);
 
     run_exe.step.dependOn(b.getInstallStep());

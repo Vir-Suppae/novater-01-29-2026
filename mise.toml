@@ -1,2 +1,9 @@
 [tools]
 zig = "0.15.2"
+
+[tasks.build]
+description = "builds and runs the app"
+shell = "pwsh -NoProfile -Command"
+run = [
+    "zig build run"
+]
